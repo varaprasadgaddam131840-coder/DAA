@@ -1,0 +1,63 @@
+#include <iostream>
+#include <vector>
+#include <chrono>
+#include <algorithm> // for sort
+
+using namespace std;
+using namespace std::chrono;
+
+// Linear Search function
+int linearSearch(const vector<int>& arr, int target) {
+    for (int i = 0; i < arr.size(); i++) {
+        if (arr[i] == target) return i;
+    }
+    return -1;
+}
+
+// Binary Search function
+int binarySearch(const vector<int>& arr, int target) {
+    int left = 0, right = arr.size() - 1;
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        if (arr[mid] == target) return mid;
+        else if (arr[mid] < target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}
+
+int main() {
+    // Create a sorted array of 100 elements
+    vector<int> arr(100);
+    for (int i = 0; i < 100; i++) arr[i] = i + 1;
+
+    int target = 100; // element to search
+
+    // Measure Linear Search
+    auto start1 = high_resolution_clock::now();
+    int index1 = linearSearch(arr, target);
+    auto end1 = high_resolution_clock::now();
+    auto duration1 = duration_cast<microseconds>(end1 - start1).count();
+
+    cout << "Linear Search\n";
+    if (index1 != -1)
+        cout << "Element found at index " << index1 << "\n";
+    else
+        cout << "Element not found\n";
+    cout << "Time Taken : " << duration1 << " microseconds\n\n";
+
+    // Measure Binary Search
+    auto start2 = high_resolution_clock::now();
+    int index2 = binarySearch(arr, target);
+    auto end2 = high_resolution_clock::now();
+    auto duration2 = duration_cast<microseconds>(end2 - start2).count();
+
+    cout << "Binary Search\n";
+    if (index2 != -1)
+        cout << "Element found at index " << index2 << "\n";
+    else
+        cout << "Element not found\n";
+    cout << "Time Taken : " << duration2 << " microseconds\n";
+
+    return 0;
+}
